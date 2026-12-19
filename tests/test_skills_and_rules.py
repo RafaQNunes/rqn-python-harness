@@ -55,6 +55,9 @@ def test_skill_encodes_key_conventions():
         "usedforsecurity=False",
         "English",
         "Docstrings:",
+        "absolute imports",
+        "Attributes:",
+        "Keep a Changelog",
     ):
         assert needle in text, needle
 

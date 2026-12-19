@@ -25,8 +25,10 @@ Opinionated conventions that ruff/PEP 8 do NOT cover. Do not restate style rules
 - Hashing for cache keys/dedup: `hashlib.md5(data, usedforsecurity=False)`.
 - Type hints on public functions; modern syntax (`X | None`, `list[str]`).
 - Secrets and sessions (`.env`, `.auth/`) stay out of tracked paths; list them in `.gitignore`.
+- Naming: prefer descriptive full-word names over abbreviations (e.g., `user_repository.py`, `order_processing.py` over `usr_repo.py`, `ord_proc.py`).
+- Imports: group imports in order — standard library, third-party, local — and use absolute imports exclusively (`from myproject.utils import ...`, not `from ..utils import ...`).
 - Language: always write scripts in English (identifiers, docstrings, comments, logs, and CLI help/error messages).
-- Docstrings: begin every module, class, and function with a multi-line English docstring with a blank line before the closing quotes, documenting purpose, args, returns, and raises:
+- Docstrings: begin every module, class, and function with a multi-line English docstring with a blank line before the closing quotes, documenting purpose, args, returns, raises, `Attributes:` (for classes), and optional `Example:` doctests (auto-formatted by Ruff `docstring-code-format = true`):
 
   ```py
   def example(path: Path) -> int:
@@ -70,6 +72,10 @@ Opinionated conventions that ruff/PEP 8 do NOT cover. Do not restate style rules
 
 - Catch specific exceptions; `except Exception` only at process boundaries, with logging.
 - Fail fast on invalid input with a clear message; return non-zero exit codes from CLIs.
+
+## Project documentation
+
+- `CHANGELOG.md`: follow [Keep a Changelog](https://keepachangelog.com/) (`## [Unreleased]` with `Added`, `Changed`, `Fixed`).
 
 ## References (load on demand)
 

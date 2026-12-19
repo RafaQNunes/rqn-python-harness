@@ -20,6 +20,8 @@ Apply only when working on Python (`.py`, `.pyi`, `.ipynb`, `pyproject.toml`). I
 - Single-file scripts use PEP 723 inline metadata; larger work uses a `src/` project.
 - Language: write all scripts (identifiers, docstrings, comments, logs, CLI text) in English.
 - Docstrings: start every module, class, and function with a multi-line English docstring (`"""\nDescription...\n\nArgs: ...\n\n"""`).
+- Naming & imports: use descriptive full-word names; group imports (stdlib, third-party, local) and use absolute imports exclusively.
+- Project docs: Keep a Changelog for `CHANGELOG.md`.
 - Do not restate PEP 8 / ruff-covered style in reviews; focus on behavior and design.
 
 ## Verification

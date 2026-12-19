@@ -1,7 +1,6 @@
 # rqn-python-harness
 
-Multi-agent Python harness (Antigravity, Claude Code, Codex, generic agents) built from a shared
-Gemini conversation and a curated audit of the external "Code Best Practices" repos.
+Multi-agent Python harness (Antigravity, Claude Code, Codex, generic agents).
 
 ## What is inside
 
@@ -18,7 +17,13 @@ Gemini conversation and a curated audit of the external "Code Best Practices" re
 | `scripts/install_harness.py` | Installer (see below) |
 | `docs/curation-matrix.md` | What was kept `[RUFF]/[AST-GREP]/[SKILL]` or `[DESCARTADO]` |
 
-"Code Best Practices" stays external and read-only; nothing is vendored.
+Upstream reference repositories (nothing is vendored):
+
+- [wshobson/agents](https://github.com/wshobson/agents)
+- [ludo-technologies/python-best-practices](https://github.com/ludo-technologies/python-best-practices)
+- [astral-sh/ruff](https://github.com/astral-sh/ruff)
+- [astral-sh/ruff-pre-commit](https://github.com/astral-sh/ruff-pre-commit)
+- [trailofbits/skills](https://github.com/trailofbits/skills)
 
 ## Bootstrap tools
 

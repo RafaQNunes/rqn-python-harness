@@ -1,6 +1,11 @@
 # Audit inventory
 
-Source (read-only, external): `C:\Repos\clones-forks\Code Best Practices`
+Sources (upstream, read-only):
+- [wshobson/agents](https://github.com/wshobson/agents)
+- [ludo-technologies/python-best-practices](https://github.com/ludo-technologies/python-best-practices)
+- [astral-sh/ruff](https://github.com/astral-sh/ruff)
+- [astral-sh/ruff-pre-commit](https://github.com/astral-sh/ruff-pre-commit)
+- [trailofbits/skills](https://github.com/trailofbits/skills)
 Files scanned: **12402** (excluded dirs: .git, node_modules, target)
 SKILL.md files: **297**; python/data-related candidates: **40**
 

@@ -1,6 +1,11 @@
 # Curation matrix
 
-Source: external, read-only `C:\Repos\clones-forks\Code Best Practices` (see `audit-inventory.md`).
+Sources (upstream, read-only; see `audit-inventory.md`):
+[wshobson/agents](https://github.com/wshobson/agents),
+[ludo-technologies/python-best-practices](https://github.com/ludo-technologies/python-best-practices),
+[astral-sh/ruff](https://github.com/astral-sh/ruff),
+[astral-sh/ruff-pre-commit](https://github.com/astral-sh/ruff-pre-commit),
+[trailofbits/skills](https://github.com/trailofbits/skills).
 Nothing is copied wholesale; items are distilled into this harness. Tags:
 `[RUFF]` enforced by ruff config, `[AST-GREP]` enforced by a YAML rule, `[SKILL]` distilled into the
 skill/references, `[DESCARTADO]` discarded (reason given).
@@ -13,7 +18,7 @@ skill/references, `[DESCARTADO]` discarded (reason given).
 | `skills/plugins/modern-python` | uv + ruff + ty project setup | [SKILL] | `references/modern-tooling-uv.md`, templates. Its `hooks/hooks.json` is [DESCARTADO] (shell scripts) |
 | `agents/plugins/python-development/skills/uv-package-manager` | uv usage | [SKILL] | `references/modern-tooling-uv.md` |
 | `python-best-practices/skills/coding-standards` | Error handling, general style | [SKILL] | Core skill (behavioural parts only); style parts [RUFF] |
-| `agents/plugins/python-development/skills/python-code-style` | Naming/format | [RUFF] | Fully covered by ruff; not restated |
+| `agents/plugins/python-development/skills/python-code-style` | Naming/format/imports/docs | [RUFF] + [SKILL] | Formatting/linting handled by ruff; descriptive naming, import organization & absolute imports, docstring `Attributes:`/`Example:`, and `README`/`CHANGELOG` conventions distilled into `SKILL.md` and `rules/AGENTS.md` (`120`-char lines, `mypy`/`pyright`, and single-line docstrings discarded) |
 | `agents/plugins/python-development/skills/python-error-handling` | Exceptions, validation | [SKILL] | Core skill "Errors" |
 | `agents/plugins/python-development/skills/python-resilience` | Retry/backoff | [SKILL] | `references/extraction-scraping.md` (jitter, Retry-After) |
 | `agents/plugins/python-development/skills/python-observability` | Logging | [SKILL] | Core skill "Logging" + `templates/logging_setup.py.template` |
