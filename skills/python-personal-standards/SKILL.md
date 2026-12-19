@@ -10,10 +10,10 @@ Opinionated conventions that ruff/PEP 8 do NOT cover. Do not restate style rules
 
 ## Decide the shape first
 
-- One-off or single-file tool -> PEP 723 script (`uv run script.py`, inline `# /// script` block).
-  Template: `templates/script_pep723.py.template`.
+- One-off or single-file tool -> PEP 723 reference script (`uv run script.py`, inline `# /// script` block).
+  Template Style: `templates/script_template.py.template`.
 - Reusable, tested, multiple modules -> `src/` project managed by `uv` (`uv init --package`).
-  Template: `templates/pyproject.toml.template`.
+  Template pyproject.toml: `templates/pyproject.toml.template`.
 - Tool stack: `uv` (envs/deps), `ruff` (lint+format), `ty` (types), `pytest`. See `references/modern-tooling-uv.md`.
 
 ## Always
