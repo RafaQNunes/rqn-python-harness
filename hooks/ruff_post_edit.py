@@ -29,6 +29,7 @@ def extract_path(payload: dict) -> str | None:
         str | None: Extracted file path string, or None when absent.
 
     """
+
     tool_call = payload.get("toolCall")
     if isinstance(tool_call, dict):
         args = tool_call.get("args")
@@ -57,6 +58,7 @@ def resolve_target(payload: dict) -> Path | None:
         Path | None: Existing ``.py``, ``.pyi``, or ``.ipynb`` path, or None.
 
     """
+
     raw = extract_path(payload)
     if not raw:
         return None
@@ -80,6 +82,7 @@ def run_ruff(ruff: str, target: Path) -> None:
         target: Existing Python file to fix and format.
 
     """
+
     for args in (
         ["check", "--fix", "--force-exclude", "--quiet", str(target)],
         ["format", "--force-exclude", "--quiet", str(target)],
@@ -107,6 +110,7 @@ def main() -> int:
         int: Always returns 0 so the hook never blocks agent execution.
 
     """
+    
     try:
         payload = json.loads(sys.stdin.read() or "{}")
         if isinstance(payload, dict) and not payload.get("error"):

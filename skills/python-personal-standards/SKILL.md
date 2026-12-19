@@ -39,7 +39,12 @@ Opinionated conventions that ruff/PEP 8 do NOT cover. Do not restate style rules
       Returns:
           int: Number of processed items.
 
+      Raises:
+          ValueError: If the input path does not exist.
+
+      # Add a blank line after the closing quotes.
       """
+
   ```
 
 ## CLIs

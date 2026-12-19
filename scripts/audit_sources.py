@@ -66,6 +66,7 @@ def iter_files(root: Path):
         Path: Discovered regular file paths under ``root``.
 
     """
+
     stack = [root]
     while stack:
         current = stack.pop()
@@ -93,6 +94,7 @@ def skill_description(path: Path) -> str:
         str: Truncated description text, or an empty string if missing or unreadable.
 
     """
+
     try:
         text = path.read_text(encoding="utf-8", errors="replace")
     except OSError:
@@ -116,6 +118,7 @@ def scan(root: Path) -> Report:
         Report: Aggregated counts, flagged files, and candidate Python skills.
 
     """
+
     report = Report()
     for path in iter_files(root):
         rel = path.relative_to(root)
@@ -151,6 +154,7 @@ def render(root: Path, report: Report) -> str:
         str: Formatted Markdown inventory text.
 
     """
+
     out = [
         "# Audit inventory",
         "",
@@ -200,6 +204,7 @@ def main(argv: list[str] | None = None) -> int:
         int: Process exit code (0 on success, 1 when source is missing or empty).
 
     """
+    
     parser = argparse.ArgumentParser(
         description=__doc__.strip().splitlines()[0],
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,

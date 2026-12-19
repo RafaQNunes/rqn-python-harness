@@ -76,6 +76,7 @@ def say(ctx: Ctx, message: str) -> None:
         message: Status text to display.
 
     """
+
     print(f"{'[dry-run] ' if ctx.dry_run else ''}{message}")
 
 
@@ -90,6 +91,7 @@ def is_link(path: Path) -> bool:
         bool: True if ``path`` is a junction or symlink, otherwise False.
 
     """
+
     return path.is_junction() or path.is_symlink()
 
 
@@ -104,6 +106,7 @@ def remove_path(ctx: Ctx, path: Path) -> None:
         path: Target path to remove.
 
     """
+
     if not (path.exists() or is_link(path)):
         return
     say(ctx, f"remove {path}")
@@ -129,6 +132,7 @@ def make_junction(link: Path, target: Path) -> None:
         target: Existing target directory path.
 
     """
+
     if os.name == "nt":
         subprocess.run(
             ["cmd", "/c", "mklink", "/J", str(link), str(target)],
@@ -154,6 +158,7 @@ def install_dir(ctx: Ctx, src: Path, dest: Path, *, allow_junction: bool = True)
         ValueError: If ``dest.name`` is not an expected managed directory name.
 
     """
+
     if dest.name not in {PLUGIN_NAME, SKILL_NAME}:
         raise ValueError(f"refusing to manage unexpected destination: {dest}")
     mode = ctx.mode if allow_junction else "copy"
@@ -185,6 +190,7 @@ def read_text(path: Path) -> str:
         str: File contents decoded as UTF-8.
 
     """
+
     return path.read_text(encoding="utf-8")
 
 
@@ -197,6 +203,7 @@ def backup_file(ctx: Ctx, path: Path) -> None:
         path: Existing file to back up.
 
     """
+
     backup = path.with_name(f"{path.name}.bak-{time.strftime('%Y%m%d-%H%M%S')}")
     say(ctx, f"backup {path} -> {backup}")
     if not ctx.dry_run:
@@ -217,6 +224,7 @@ def ruff_dest(ctx: Ctx) -> Path:
         Path: Target ``ruff.toml`` path under ``ctx.appdata``.
 
     """
+
     return ctx.appdata / "ruff" / "ruff.toml"
 
 
@@ -228,6 +236,7 @@ def install_ruff(ctx: Ctx) -> None:
         ctx: Installer execution context.
 
     """
+
     src = ctx.repo / "configs" / "ruff" / "ruff.toml"
     dest = ruff_dest(ctx)
     if dest.is_file() and read_text(dest) == read_text(src):
@@ -249,6 +258,7 @@ def uninstall_ruff(ctx: Ctx) -> None:
         ctx: Installer execution context.
 
     """
+
     src = ctx.repo / "configs" / "ruff" / "ruff.toml"
     dest = ruff_dest(ctx)
     if dest.is_file() and read_text(dest) == read_text(src):
@@ -271,6 +281,7 @@ def plugin_dest(ctx: Ctx) -> Path:
         Path: Target plugin directory under ``ctx.home``.
 
     """
+
     return ctx.home / ".gemini" / "config" / "plugins" / PLUGIN_NAME
 
 
@@ -282,6 +293,7 @@ def install_antigravity(ctx: Ctx) -> None:
         ctx: Installer execution context.
 
     """
+
     dest = plugin_dest(ctx)
     if ctx.mode == "plugins-json":
         print(
@@ -301,6 +313,7 @@ def uninstall_antigravity(ctx: Ctx) -> None:
         ctx: Installer execution context.
 
     """
+
     remove_path(ctx, plugin_dest(ctx))
 
 
@@ -318,6 +331,7 @@ def skill_src(ctx: Ctx) -> Path:
         Path: Skill source directory inside the repository.
 
     """
+
     return ctx.repo / "skills" / SKILL_NAME
 
 
@@ -330,6 +344,7 @@ def install_skill(ctx: Ctx, root: Path) -> None:
         root: Agent configuration root directory (e.g., ``~/.claude``).
 
     """
+
     install_dir(ctx, skill_src(ctx), root / "skills" / SKILL_NAME)
 
 
@@ -342,6 +357,7 @@ def uninstall_skill(ctx: Ctx, root: Path) -> None:
         root: Agent configuration root directory.
 
     """
+
     remove_path(ctx, root / "skills" / SKILL_NAME)
 
 
@@ -356,6 +372,7 @@ def claude_hook_script(ctx: Ctx) -> Path:
         Path: Target hook script path under ``~/.claude/hooks``.
 
     """
+
     return ctx.home / ".claude" / "hooks" / PLUGIN_NAME / "ruff_post_edit.py"
 
 
@@ -370,6 +387,7 @@ def hook_command(ctx: Ctx) -> str:
         str: Command string using POSIX separators for portability.
 
     """
+
     return f'python "{claude_hook_script(ctx).as_posix()}"'
 
 
@@ -384,6 +402,7 @@ def is_ours(entry: object) -> bool:
         bool: True when any hook command contains ``HOOK_MARKER``.
 
     """
+
     if not isinstance(entry, dict):
         return False
     return any(
@@ -404,6 +423,7 @@ def merge_hook(settings: dict, command: str) -> dict:
         dict: Updated settings dictionary.
 
     """
+    
     hooks = settings.setdefault("hooks", {})
     post = [e for e in hooks.get("PostToolUse", []) if not is_ours(e)]
     post.append(
@@ -427,6 +447,7 @@ def unmerge_hook(settings: dict) -> dict:
         dict: Updated settings dictionary with empty hook containers pruned.
 
     """
+
     hooks = settings.get("hooks")
     if isinstance(hooks, dict) and "PostToolUse" in hooks:
         post = [e for e in hooks["PostToolUse"] if not is_ours(e)]
@@ -450,6 +471,7 @@ def settings_path(ctx: Ctx) -> Path:
         Path: Target ``settings.json`` path under ``ctx.home``.
 
     """
+
     return ctx.home / ".claude" / "settings.json"
 
 
@@ -464,6 +486,7 @@ def write_settings(ctx: Ctx, path: Path, before: str, settings: dict) -> None:
         settings: Updated settings dictionary to serialize.
 
     """
+
     after = json.dumps(settings, indent=2, ensure_ascii=False) + "\n"
     if after == before:
         say(ctx, f"settings unchanged: {path}")
@@ -490,6 +513,7 @@ def load_settings(path: Path) -> tuple[str, dict]:
         RuntimeError: If the file cannot be read, is invalid JSON, or is not an object.
 
     """
+
     try:
         if not path.is_file():
             return "", {}
@@ -515,6 +539,7 @@ def install_claude(ctx: Ctx) -> None:
         ctx: Installer execution context.
 
     """
+
     install_skill(ctx, ctx.home / ".claude")
     script = claude_hook_script(ctx)
     say(ctx, f"copy hook script -> {script}")
@@ -534,6 +559,7 @@ def uninstall_claude(ctx: Ctx) -> None:
         ctx: Installer execution context.
 
     """
+
     uninstall_skill(ctx, ctx.home / ".claude")
     remove_path(ctx, claude_hook_script(ctx).parent)
     path = settings_path(ctx)
@@ -555,6 +581,7 @@ def run(ctx: Ctx, targets: list[str], *, uninstall: bool) -> None:
         uninstall: When True, remove targets instead of installing them.
 
     """
+
     for target in targets:
         say(ctx, f"== {'uninstall' if uninstall else 'install'} {target}")
         match target:
@@ -580,6 +607,7 @@ def resolve_targets(values: list[str]) -> list[str]:
         list[str]: Ordered, deduplicated target names.
 
     """
+
     if "all" in values:
         return list(DEFAULT_TARGETS)
     return list(dict.fromkeys(values))
@@ -593,6 +621,7 @@ def build_parser() -> argparse.ArgumentParser:
         argparse.ArgumentParser: Configured parser with default help values.
 
     """
+
     parser = argparse.ArgumentParser(
         description=__doc__.strip().splitlines()[0],
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
@@ -624,6 +653,7 @@ def main(argv: list[str] | None = None) -> int:
         int: Process exit code (0 on success, 1 on handled runtime errors).
 
     """
+    
     args = build_parser().parse_args(argv)
     ctx = Ctx(
         home=args.home.resolve(),

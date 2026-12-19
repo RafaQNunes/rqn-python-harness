@@ -29,6 +29,7 @@ def build_parser() -> argparse.ArgumentParser:
         argparse.ArgumentParser: Configured parser with default help values.
 
     """
+
     parser = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
@@ -50,6 +51,7 @@ def main(argv: list[str] | None = None) -> int:
         int: Process exit code (0 on success, non-zero on error).
 
     """
+    
     args = build_parser().parse_args(argv)
     logging.basicConfig(
         level=logging.DEBUG if args.verbose else logging.INFO,

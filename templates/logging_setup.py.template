@@ -26,6 +26,7 @@ def setup_logging(
             are created automatically when provided.
 
     """
+    
     handlers: list[logging.Handler] = [logging.StreamHandler(sys.stderr)]
     if log_file is not None:
         log_file.parent.mkdir(parents=True, exist_ok=True)
