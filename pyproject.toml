@@ -1,0 +1,28 @@
+[project]
+name = "rqn-python-harness"
+version = "0.1.0"
+description = "Multi-agent Python harness: ruff/ty/ast-grep configs, hooks, rules and a personal-standards skill."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "pytest>=9",
+  "ruff>=0.17",
+  "ty>=1.5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+extend = "configs/ruff/ruff.toml"
+
+# Globs of an extended config resolve relative to that config's directory, so the repo
+# restates the CLI-script exemption with repo-relative paths.
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["T20"]
+"hooks/*.py" = ["T20"]
+"tests/*.py" = ["S101", "S603", "T20"]

@@ -1,0 +1,15 @@
+{
+  "name": "rqn-python-harness",
+  "displayName": "RQN Python Harness",
+  "version": "0.1.0",
+  "description": "Personal Python standards: auto ruff fix/format after edits, rules, and a curated standards skill.",
+  "author": {
+    "name": "Rafael"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Review this Python script against my personal standards",
+    "Scaffold a new uv project using my templates",
+    "Write pytest tests for this module"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "rqn-python-harness",
+  "version": "0.1.0",
+  "description": "Personal Python standards: auto ruff fix/format after edits and a curated standards skill.",
+  "author": {
+    "name": "Rafael"
+  },
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json"
+}
