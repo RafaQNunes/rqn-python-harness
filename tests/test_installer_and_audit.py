@@ -106,6 +106,21 @@ def test_refuses_unexpected_destination(tmp_path):
         inst.install_dir(ctx, ROOT, tmp_path / "somewhere-else")
 
 
+def test_load_settings_handles_unreadable_and_invalid_json(tmp_path, monkeypatch, capsys):
+    settings = tmp_path / "home" / ".claude" / "settings.json"
+    settings.parent.mkdir(parents=True)
+    settings.write_text("{not valid json", encoding="utf-8")
+    assert inst.main(args(tmp_path, "--target", "claude")) == 1
+    assert "invalid JSON" in capsys.readouterr().err
+
+    def raise_perm(_path):
+        raise PermissionError("access denied")
+
+    monkeypatch.setattr(inst, "read_text", raise_perm)
+    assert inst.main(args(tmp_path, "--target", "claude")) == 1
+    assert "cannot read settings file" in capsys.readouterr().err
+
+
 def test_audit_flags_and_excludes(tmp_path):
     (tmp_path / "node_modules").mkdir()
     (tmp_path / "node_modules" / "x.py").write_text("x", encoding="utf-8")

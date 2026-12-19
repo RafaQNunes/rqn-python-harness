@@ -1,0 +1,20 @@
+id: no-float-for-currency
+snapshots:
+  "def f(balance: float): ...\n":
+    labels:
+    - source: "balance: float"
+      style: primary
+      start: 6
+      end: 20
+  "price = float(\"19.90\")\n":
+    labels:
+    - source: price = float("19.90")
+      style: primary
+      start: 0
+      end: 22
+  "total_amount: float = 0.0\n":
+    labels:
+    - source: "total_amount: float = 0.0"
+      style: primary
+      start: 0
+      end: 25

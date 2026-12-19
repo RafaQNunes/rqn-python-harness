@@ -1,0 +1,14 @@
+id: open-explicit-encoding
+snapshots:
+  "open(\"a.txt\")\n":
+    labels:
+    - source: open("a.txt")
+      style: primary
+      start: 0
+      end: 13
+  "open(p, \"w\")\n":
+    labels:
+    - source: open(p, "w")
+      style: primary
+      start: 0
+      end: 12

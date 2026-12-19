@@ -254,10 +254,21 @@ def write_settings(ctx: Ctx, path: Path, before: str, settings: dict) -> None:
 
 
 def load_settings(path: Path) -> tuple[str, dict]:
-    if not path.is_file():
-        return "", {}
-    text = read_text(path)
-    return text, json.loads(text) if text.strip() else {}
+    try:
+        if not path.is_file():
+            return "", {}
+        text = read_text(path)
+    except OSError as err:
+        raise RuntimeError(f"cannot read settings file {path}: {err}") from err
+    if not text.strip():
+        return text, {}
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as err:
+        raise RuntimeError(f"invalid JSON in settings file {path}: {err}") from err
+    if not isinstance(data, dict):
+        raise RuntimeError(f"settings file {path} must contain a JSON object")
+    return text, data
 
 
 def install_claude(ctx: Ctx) -> None:
@@ -334,7 +345,11 @@ def main(argv: list[str] | None = None) -> int:
         dry_run=args.dry_run,
         mode=args.mode,
     )
-    run(ctx, resolve_targets(args.target), uninstall=args.uninstall)
+    try:
+        run(ctx, resolve_targets(args.target), uninstall=args.uninstall)
+    except (OSError, RuntimeError, ValueError, subprocess.CalledProcessError) as err:
+        print(f"error: {err}", file=sys.stderr)
+        return 1
     return 0
 
 

@@ -1,0 +1,20 @@
+id: http-client-explicit-timeout
+snapshots:
+  "httpx.AsyncClient(follow_redirects=True)\n":
+    labels:
+    - source: httpx.AsyncClient(follow_redirects=True)
+      style: primary
+      start: 0
+      end: 40
+  "httpx.get(url)\n":
+    labels:
+    - source: httpx.get(url)
+      style: primary
+      start: 0
+      end: 14
+  "requests.post(url, json=data)\n":
+    labels:
+    - source: requests.post(url, json=data)
+      style: primary
+      start: 0
+      end: 29
