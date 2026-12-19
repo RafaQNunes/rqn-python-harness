@@ -1,0 +1,15 @@
+﻿id: no-float-for-currency
+language: python
+severity: warning
+message: Do not use float for money. Use Decimal (from str) or integer cents.
+note: Rafael's standard, see skill python-personal-standards.
+rule:
+  any:
+    - pattern: $NAME = float($$$ARGS)
+    - pattern: "$NAME: float = $VALUE"
+    - pattern: "$NAME: float"
+    - kind: typed_parameter
+      regex: '(?i)^\w*(price|amount|cost|total|balance|salary|money|preco|valor)\w*\s*:\s*float$'
+constraints:
+  NAME:
+    regex: (?i)(price|amount|cost|total|balance|salary|money|preco|valor)

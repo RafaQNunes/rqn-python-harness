@@ -1,0 +1,10 @@
+# Optional per-project ty config: copy to ./ty.toml (or merge under [tool.ty] in pyproject.toml).
+[environment]
+python-version = "3.12"
+
+[rules]
+# Keep defaults; tighten per project when ready, e.g.:
+# possibly-unresolved-reference = "error"
+
+[terminal]
+error-on-warning = false

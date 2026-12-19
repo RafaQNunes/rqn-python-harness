@@ -1,0 +1,17 @@
+id: http-client-explicit-timeout
+language: python
+severity: warning
+message: HTTP calls must set an explicit timeout.
+rule:
+  any:
+    - pattern: requests.$METHOD($$$ARGS)
+    - pattern: httpx.$METHOD($$$ARGS)
+  not:
+    has:
+      field: arguments
+      has:
+        kind: keyword_argument
+        regex: ^timeout\s*=
+constraints:
+  METHOD:
+    regex: ^(get|post|put|patch|delete|head|options|request|stream|Client|AsyncClient)$

@@ -1,0 +1,24 @@
+[project]
+name = "my-project"
+version = "0.1.0"
+description = ""
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+# my-project = "my_project.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["pytest>=9", "ruff", "ty"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# Project-local ruff config REPLACES the user baseline; inherit it explicitly if desired:
+# [tool.ruff]
+# extend = "~/AppData/Roaming/ruff/ruff.toml"

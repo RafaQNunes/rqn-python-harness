@@ -1,0 +1,13 @@
+id: open-explicit-encoding
+valid:
+  - |
+    open("a.txt", encoding="utf-8")
+  - |
+    open(p, "w", encoding="utf-8")
+  - |
+    open(p, "rb")
+invalid:
+  - |
+    open("a.txt")
+  - |
+    open(p, "w")

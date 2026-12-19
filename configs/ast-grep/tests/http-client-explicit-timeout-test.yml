@@ -1,0 +1,17 @@
+id: http-client-explicit-timeout
+valid:
+  - |
+    httpx.get(url, timeout=10)
+  - |
+    requests.post(url, json=data, timeout=(3, 10))
+  - |
+    httpx.Client(timeout=5.0)
+  - |
+    d.get("key")
+invalid:
+  - |
+    httpx.get(url)
+  - |
+    requests.post(url, json=data)
+  - |
+    httpx.AsyncClient(follow_redirects=True)

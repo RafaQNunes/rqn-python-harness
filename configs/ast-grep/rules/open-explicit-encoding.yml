@@ -1,0 +1,18 @@
+id: open-explicit-encoding
+language: python
+severity: warning
+message: Text-mode open() must pass encoding="utf-8" explicitly (Windows default is not UTF-8).
+rule:
+  pattern: open($$$ARGS)
+  not:
+    any:
+      - has:
+          field: arguments
+          has:
+            kind: keyword_argument
+            regex: ^encoding\s*=
+      - has:
+          field: arguments
+          has:
+            kind: string
+            regex: ^[rbwax+]*b[rbwax+]*$|^["'][rwax+]*b[rwax+]*["']$

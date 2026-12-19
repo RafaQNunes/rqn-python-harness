@@ -1,0 +1,16 @@
+id: no-float-for-currency
+valid:
+  - |
+    from decimal import Decimal
+    price = Decimal("19.90")
+  - |
+    ratio = float("0.5")
+  - |
+    price_cents: int = 1990
+invalid:
+  - |
+    price = float("19.90")
+  - |
+    total_amount: float = 0.0
+  - |
+    def f(balance: float): ...
