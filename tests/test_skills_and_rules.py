@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import json
 import re
 from pathlib import Path
@@ -52,6 +53,8 @@ def test_skill_encodes_key_conventions():
         ".resolve()",
         "PEP 723",
         "usedforsecurity=False",
+        "English",
+        "Docstrings:",
     ):
         assert needle in text, needle
 
@@ -60,6 +63,48 @@ def test_rules_agents_md():
     lines = (ROOT / "rules" / "AGENTS.md").read_text(encoding="utf-8").splitlines()
     assert len(lines) < 40
     assert any("ruff" in line and "after" in line for line in lines)
+    assert any("English" in line for line in lines)
+    assert any("Docstrings" in line for line in lines)
+
+
+def test_templates_and_scripts_follow_multiline_docstring_standard():
+    paths = [
+        *sorted((ROOT / "templates").glob("*.py.template")),
+        ROOT / "hooks" / "ruff_post_edit.py",
+        ROOT / "scripts" / "audit_sources.py",
+        ROOT / "scripts" / "install_harness.py",
+    ]
+    assert paths
+    for path in paths:
+        source = path.read_text(encoding="utf-8")
+        tree = ast.parse(source, filename=str(path))
+        nodes = [
+            tree,
+            *(
+                node
+                for node in ast.walk(tree)
+                if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef))
+            ),
+        ]
+        for node in nodes:
+            name = getattr(node, "name", "<module>")
+            assert node.body, f"{path.name}:{name} has empty body"
+            first = node.body[0]
+            assert isinstance(first, ast.Expr), f"{path.name}:{name} missing leading docstring"
+            assert isinstance(first.value, ast.Constant), (
+                f"{path.name}:{name} missing leading docstring"
+            )
+            assert isinstance(first.value.value, str), (
+                f"{path.name}:{name} missing leading docstring"
+            )
+            raw_doc = ast.get_source_segment(source, first.value)
+            assert raw_doc is not None, f"{path.name}:{name} docstring segment missing"
+            assert raw_doc.startswith('"""\n'), (
+                f"{path.name}:{name} docstring must open with triple quotes and newline"
+            )
+            assert re.search(r"\n\s*\n\s*\"\"\"$", raw_doc), (
+                f"{path.name}:{name} docstring must have a blank line before closing quotes"
+            )
 
 
 def test_plugin_json_only_valid_fields():

@@ -1,7 +1,9 @@
-"""Read-only audit of the external "Code Best Practices" source repositories.
+"""
+Read-only audit of the external "Code Best Practices" source repositories.
 
 Scans a source tree (never writes to it), flags known-problematic content and writes a
 Markdown inventory. Exits 1 when zero files were scanned.
+
 """
 
 from __future__ import annotations
@@ -30,6 +32,20 @@ FRONTMATTER = re.compile(r"\A---\r?\n(.*?)\r?\n---", re.DOTALL)
 
 @dataclass
 class Report:
+    """
+    Aggregated metrics and findings produced by scanning a source tree.
+
+    Attributes:
+        scanned: Total number of files visited.
+        by_top: File count grouped by top-level directory name.
+        by_ext: File count grouped by lowercase file extension.
+        hooks: Relative POSIX paths of discovered ``hooks.json`` files.
+        truncated: Relative POSIX paths flagged as truncated content.
+        skills: Tuples of ``(path, description)`` for all ``SKILL.md`` files.
+        python_skills: Subset of ``skills`` matching Python/data keywords.
+
+    """
+
     scanned: int = 0
     by_top: Counter = field(default_factory=Counter)
     by_ext: Counter = field(default_factory=Counter)
@@ -40,7 +56,16 @@ class Report:
 
 
 def iter_files(root: Path):
-    """Yield files under root, pruning excluded directories (read-only walk)."""
+    """
+    Yield files under root, pruning excluded directories (read-only walk).
+
+    Args:
+        root: Root directory to traverse without following junctions.
+
+    Yields:
+        Path: Discovered regular file paths under ``root``.
+
+    """
     stack = [root]
     while stack:
         current = stack.pop()
@@ -58,6 +83,16 @@ def iter_files(root: Path):
 
 
 def skill_description(path: Path) -> str:
+    """
+    Extract the frontmatter description from a ``SKILL.md`` file.
+
+    Args:
+        path: Path to the ``SKILL.md`` file.
+
+    Returns:
+        str: Truncated description text, or an empty string if missing or unreadable.
+
+    """
     try:
         text = path.read_text(encoding="utf-8", errors="replace")
     except OSError:
@@ -71,6 +106,16 @@ def skill_description(path: Path) -> str:
 
 
 def scan(root: Path) -> Report:
+    """
+    Scan the source tree and collect inventory metrics and flags.
+
+    Args:
+        root: Resolved root directory to audit in read-only mode.
+
+    Returns:
+        Report: Aggregated counts, flagged files, and candidate Python skills.
+
+    """
     report = Report()
     for path in iter_files(root):
         rel = path.relative_to(root)
@@ -95,6 +140,17 @@ def scan(root: Path) -> Report:
 
 
 def render(root: Path, report: Report) -> str:
+    """
+    Render the audit report as a Markdown document.
+
+    Args:
+        root: Source root directory recorded in the report header.
+        report: Collected audit metrics and findings.
+
+    Returns:
+        str: Formatted Markdown inventory text.
+
+    """
     out = [
         "# Audit inventory",
         "",
@@ -134,8 +190,18 @@ def render(root: Path, report: Report) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """
+    Parse CLI arguments, execute the read-only audit, and output the inventory.
+
+    Args:
+        argv: Optional list of CLI arguments. Defaults to ``sys.argv[1:]``.
+
+    Returns:
+        int: Process exit code (0 on success, 1 when source is missing or empty).
+
+    """
     parser = argparse.ArgumentParser(
-        description=__doc__.splitlines()[0],
+        description=__doc__.strip().splitlines()[0],
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE, help="Source repos root")

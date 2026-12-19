@@ -1,7 +1,9 @@
-"""PostToolUse hook: run ruff fix + format on a Python file just written by an agent.
+"""
+PostToolUse hook: run ruff fix + format on a Python file just written by an agent.
 
 Works with Antigravity (toolCall.args.Path) and Claude Code (tool_input.file_path).
 Contract: always prints ``{}`` to stdout and exits 0; diagnostics go to stderr only.
+
 """
 
 from __future__ import annotations
@@ -17,7 +19,16 @@ PATH_KEYS = ("file_path", "path", "notebook_path", "Path")
 
 
 def extract_path(payload: dict) -> str | None:
-    """Return the edited file path from either agent payload shape."""
+    """
+    Return the edited file path from either agent payload shape.
+
+    Args:
+        payload: Parsed JSON event payload from Antigravity or Claude Code.
+
+    Returns:
+        str | None: Extracted file path string, or None when absent.
+
+    """
     tool_call = payload.get("toolCall")
     if isinstance(tool_call, dict):
         args = tool_call.get("args")
@@ -36,7 +47,16 @@ def extract_path(payload: dict) -> str | None:
 
 
 def resolve_target(payload: dict) -> Path | None:
-    """Resolve the payload path to an existing Python-like file, or None."""
+    """
+    Resolve the payload path to an existing Python-like file, or None.
+
+    Args:
+        payload: Parsed JSON event payload from the agent tool call.
+
+    Returns:
+        Path | None: Existing ``.py``, ``.pyi``, or ``.ipynb`` path, or None.
+
+    """
     raw = extract_path(payload)
     if not raw:
         return None
@@ -50,6 +70,16 @@ def resolve_target(payload: dict) -> Path | None:
 
 
 def run_ruff(ruff: str, target: Path) -> None:
+    """
+    Run ``ruff check --fix`` and ``ruff format`` on the target file.
+
+    Any command output is forwarded to stderr so stdout remains clean JSON.
+
+    Args:
+        ruff: Path to the ``ruff`` executable.
+        target: Existing Python file to fix and format.
+
+    """
     for args in (
         ["check", "--fix", "--force-exclude", "--quiet", str(target)],
         ["format", "--force-exclude", "--quiet", str(target)],
@@ -70,6 +100,13 @@ def run_ruff(ruff: str, target: Path) -> None:
 
 
 def main() -> int:
+    """
+    Read the hook payload from stdin, run ruff if applicable, and print ``{}``.
+
+    Returns:
+        int: Always returns 0 so the hook never blocks agent execution.
+
+    """
     try:
         payload = json.loads(sys.stdin.read() or "{}")
         if isinstance(payload, dict) and not payload.get("error"):

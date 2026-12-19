@@ -25,6 +25,22 @@ Opinionated conventions that ruff/PEP 8 do NOT cover. Do not restate style rules
 - Hashing for cache keys/dedup: `hashlib.md5(data, usedforsecurity=False)`.
 - Type hints on public functions; modern syntax (`X | None`, `list[str]`).
 - Secrets and sessions (`.env`, `.auth/`) stay out of tracked paths; list them in `.gitignore`.
+- Language: always write scripts in English (identifiers, docstrings, comments, logs, and CLI help/error messages).
+- Docstrings: begin every module, class, and function with a multi-line English docstring with a blank line before the closing quotes, documenting purpose, args, returns, and raises:
+
+  ```py
+  def example(path: Path) -> int:
+      """
+      Complete description in English of what the function does.
+
+      Args:
+          path: Input file path.
+
+      Returns:
+          int: Number of processed items.
+
+      """
+  ```
 
 ## CLIs
 

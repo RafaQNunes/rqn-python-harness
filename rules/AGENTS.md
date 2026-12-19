@@ -18,6 +18,8 @@ Apply only when working on Python (`.py`, `.pyi`, `.ipynb`, `pyproject.toml`). I
 - Destructive scripts: provide `--dry-run` and guard paths with `.resolve()`.
 - Logging: use project-local `logging_setup.py` / `logging_utils.py` if present.
 - Single-file scripts use PEP 723 inline metadata; larger work uses a `src/` project.
+- Language: write all scripts (identifiers, docstrings, comments, logs, CLI text) in English.
+- Docstrings: start every module, class, and function with a multi-line English docstring (`"""\nDescription...\n\nArgs: ...\n\n"""`).
 - Do not restate PEP 8 / ruff-covered style in reviews; focus on behavior and design.
 
 ## Verification
