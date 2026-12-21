@@ -84,6 +84,14 @@ def test_antigravity_copy_then_uninstall(tmp_path):
     assert not dest.exists()
 
 
+def test_copilot_skill_install_and_uninstall(tmp_path):
+    assert inst.main(args(tmp_path, "--target", "copilot")) == 0
+    dest = tmp_path / "home" / ".copilot" / "skills" / "python-personal-standards"
+    assert (dest / "SKILL.md").is_file()
+    assert inst.main(args(tmp_path, "--target", "copilot", "--uninstall")) == 0
+    assert not dest.exists()
+
+
 @pytest.mark.skipif(os.name != "nt", reason="junction test is Windows specific")
 def test_junction_uninstall_keeps_source(tmp_path):
     inst.main(args(tmp_path, "--target", "antigravity", "--mode", "junction"))

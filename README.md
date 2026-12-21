@@ -1,6 +1,6 @@
 # rqn-python-harness
 
-Multi-agent Python harness (Antigravity, Claude Code, Codex, generic agents).
+Multi-agent Python harness (Antigravity, Claude Code, GitHub Copilot, Codex, generic agents).
 
 ## What is inside
 
@@ -9,6 +9,7 @@ Multi-agent Python harness (Antigravity, Claude Code, Codex, generic agents).
 | `skills/python-personal-standards/` | Core skill + 5 on-demand references |
 | `hooks/ruff_post_edit.py`, `hooks.json`, `hooks/hooks.json` | Auto `ruff check --fix` + `ruff format` after agent edits (Antigravity / Claude Code) |
 | `rules/AGENTS.md` | Python-scoped agent rules |
+| `.github/instructions/python.instructions.md` | GitHub Copilot path-scoped instructions (`applyTo` Python files) |
 | `configs/ruff/ruff.toml` | Personal baseline, installed to `%APPDATA%\ruff\ruff.toml` |
 | `configs/ty/ty.toml` | Optional ty config |
 | `configs/ast-grep/` | Editable rules: `no-float-for-currency`, `http-client-explicit-timeout`, `open-explicit-encoding` (+ tests) |
@@ -38,7 +39,7 @@ uv tool install ruff; uv tool install ty; uv tool install ast-grep-cli
 python scripts\install_harness.py --dry-run          # preview
 python scripts\install_harness.py                    # ruff + antigravity + claude (copy mode)
 python scripts\install_harness.py --mode junction --target antigravity
-python scripts\install_harness.py --target codex agents   # opt-in skill copies
+python scripts\install_harness.py --target codex agents copilot   # opt-in skill copies
 python scripts\install_harness.py --uninstall
 ```
 

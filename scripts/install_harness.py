@@ -8,6 +8,7 @@ Targets
                ~/.claude/settings.json (idempotent, other keys preserved)
   codex        ~/.codex/skills/python-personal-standards      (opt-in, not part of "all")
   agents       ~/.agents/skills/python-personal-standards     (opt-in, not part of "all")
+  copilot      ~/.copilot/skills/python-personal-standards    (opt-in, not part of "all")
   all          ruff + antigravity + claude
 
 Modes (apply to directory installs)
@@ -43,7 +44,7 @@ COPY_IGNORE = shutil.ignore_patterns(
     ".git", "__pycache__", ".pytest_cache", ".ruff_cache", ".venv", ".ty_cache", "*.pyc"
 )
 DEFAULT_TARGETS = ("ruff", "antigravity", "claude")
-ALL_TARGETS = (*DEFAULT_TARGETS, "codex", "agents")
+ALL_TARGETS = (*DEFAULT_TARGETS, "codex", "agents", "copilot")
 
 
 @dataclass(frozen=True)
@@ -591,7 +592,7 @@ def run(ctx: Ctx, targets: list[str], *, uninstall: bool) -> None:
                 (uninstall_antigravity if uninstall else install_antigravity)(ctx)
             case "claude":
                 (uninstall_claude if uninstall else install_claude)(ctx)
-            case "codex" | "agents":
+            case "codex" | "agents" | "copilot":
                 root = ctx.home / f".{target}"
                 (uninstall_skill if uninstall else install_skill)(ctx, root)
 
